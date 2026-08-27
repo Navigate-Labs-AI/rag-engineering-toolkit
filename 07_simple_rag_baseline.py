@@ -36,13 +36,19 @@ from langchain_core.output_parsers import StrOutputParser
 
 load_dotenv()
 
-BASE_URL = os.getenv("OPENAI_API_BASE", "https://apidev.navigatelabsai.com/v1")
-API_KEY = os.getenv("OPENAI_API_KEY", "sk-hORStQgA7wyhO3PQZ6gdpg")
+BASE_URL = os.getenv("NEXUSAI_API_BASE", os.getenv("OPENAI_API_BASE", "https://apidev.navigatelabsai.com/v1"))
+API_KEY = os.getenv("NEXUSAI_API_KEY", os.getenv("OPENAI_API_KEY", ""))
+
+if not API_KEY:
+    print("\n[!] Error: NEXUSAI_API_KEY is not set.")
+    print("    Please copy .env.example to .env and configure your NEXUSAI_API_KEY.")
+    sys.exit(1)
+
 LLM_MODEL = "gpt-4.1-nano"
 EMBEDDING_MODEL = "text-embedding-3-small"
 
-embeddings = OpenAIEmbeddings(model=EMBEDDING_MODEL, openai_api_base=BASE_URL, openai_api_key=API_KEY)
-llm = ChatOpenAI(model=LLM_MODEL, openai_api_base=BASE_URL, openai_api_key=API_KEY, temperature=0.1)
+embeddings = OpenAIEmbeddings(model=EMBEDDING_MODEL, base_url=BASE_URL, api_key=API_KEY)
+llm = ChatOpenAI(model=LLM_MODEL, base_url=BASE_URL, api_key=API_KEY, temperature=0.1)
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 2. RAW KNOWLEDGE BASE

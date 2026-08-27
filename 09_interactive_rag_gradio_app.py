@@ -44,8 +44,8 @@ from langchain_core.output_parsers import StrOutputParser
 
 load_dotenv()
 
-DEFAULT_BASE_URL = os.getenv("OPENAI_API_BASE", "https://apidev.navigatelabsai.com/v1")
-DEFAULT_API_KEY = os.getenv("OPENAI_API_KEY", "sk-hORStQgA7wyhO3PQZ6gdpg")
+DEFAULT_BASE_URL = os.getenv("NEXUSAI_API_BASE", os.getenv("OPENAI_API_BASE", "https://apidev.navigatelabsai.com/v1"))
+DEFAULT_API_KEY = os.getenv("NEXUSAI_API_KEY", os.getenv("OPENAI_API_KEY", ""))
 DEFAULT_LLM_MODEL = "gpt-4.1-nano"
 DEFAULT_EMBED_MODEL = "text-embedding-3-small"
 
@@ -105,11 +105,11 @@ def build_vectorstore_and_chain(raw_docs, chunk_size, chunk_overlap, base_url, a
     splitter = RecursiveCharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap)
     chunks = splitter.split_documents(raw_docs)
 
-    embeddings = OpenAIEmbeddings(model=embed_model, openai_api_base=base_url, openai_api_key=api_key)
+    embeddings = OpenAIEmbeddings(model=embed_model, base_url=base_url, api_key=api_key)
     vectorstore = FAISS.from_documents(chunks, embeddings)
     retriever = vectorstore.as_retriever(search_kwargs={"k": top_k})
 
-    llm = ChatOpenAI(model=llm_model, openai_api_base=base_url, openai_api_key=api_key, temperature=0.1)
+    llm = ChatOpenAI(model=llm_model, base_url=base_url, api_key=api_key, temperature=0.1)
 
     prompt = ChatPromptTemplate.from_template(
         """You are a helpful, precise AI assistant.
@@ -280,10 +280,9 @@ with gr.Blocks(title="SRMIST GenAI RAG Application", theme=gr.themes.Soft()) as 
                 inputs=msg_in
             )
 
-        # TAB 3: SETTINGS
         with gr.Tab("3. Model Settings"):
             with gr.Row():
-                base_url_in = gr.Textbox(label="OpenAI-Compatible Base URL", value=DEFAULT_BASE_URL)
+                base_url_in = gr.Textbox(label="NexusAI / OpenAI-Compatible Base URL", value=DEFAULT_BASE_URL)
                 api_key_in = gr.Textbox(label="API Key", value=DEFAULT_API_KEY, type="password")
             with gr.Row():
                 llm_dropdown = gr.Dropdown(label="LLM Model", choices=["gpt-4.1-nano", "llama-3.1-8b-instant", "claude-sonnet-4-5"], value=DEFAULT_LLM_MODEL)

@@ -41,7 +41,12 @@ Copy the example environment file:
 cp .env.example .env
 ```
 
-The scripts come pre-configured with the NavigateLabs AI Multi-Model Gateway (`https://apidev.navigatelabsai.com/v1`).
+Open `.env` and configure your credentials:
+```env
+NEXUSAI_API_BASE=https://apidev.navigatelabsai.com/v1
+NEXUSAI_API_KEY=your_nexusai_api_key_here
+PINECONE_API_KEY=your_pinecone_api_key_here
+```
 
 ### 3. Running Any Module
 

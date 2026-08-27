@@ -32,8 +32,8 @@ from langchain_core.output_parsers import StrOutputParser
 
 load_dotenv()
 
-BASE_URL = os.getenv("OPENAI_API_BASE", "https://apidev.navigatelabsai.com/v1")
-API_KEY = os.getenv("OPENAI_API_KEY", "sk-hORStQgA7wyhO3PQZ6gdpg")
+BASE_URL = os.getenv("NEXUSAI_API_BASE", os.getenv("OPENAI_API_BASE", "https://apidev.navigatelabsai.com/v1"))
+API_KEY = os.getenv("NEXUSAI_API_KEY", os.getenv("OPENAI_API_KEY", ""))
 MODEL_NAME = "gpt-4.1-nano"
 
 
@@ -41,10 +41,15 @@ class QueryExpander:
     """Generates paraphrased and expanded query variations for high-recall RAG retrieval."""
 
     def __init__(self, model_name=MODEL_NAME, base_url=BASE_URL, api_key=API_KEY):
+        if not api_key:
+            print("\n[!] Error: NEXUSAI_API_KEY is not set.")
+            print("    Please copy .env.example to .env and configure your NEXUSAI_API_KEY.")
+            sys.exit(1)
+
         self.llm = ChatOpenAI(
             model=model_name,
-            openai_api_base=base_url,
-            openai_api_key=api_key,
+            base_url=base_url,
+            api_key=api_key,
             temperature=0.7,
         )
 
