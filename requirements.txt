@@ -8,7 +8,7 @@ langchain-text-splitters>=0.3.0
 # Vector Databases & Search
 faiss-cpu>=1.9.0
 annoy>=1.17.0
-pinecone-client>=3.0.0
+pinecone>=5.0.0
 
 # Multi-Modal Document Loaders
 pymupdf>=1.24.0
